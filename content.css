@@ -1,0 +1,7 @@
+/* Color Collector Extension - Content Script Styles */
+
+.color-collector-feedback {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Settings Menu (Top Right) -->
+    <div class="settings-menu">
+      <button id="settingsBtn" class="settings-btn" title="Settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07-4.93l-4.24 4.24M6.34 6.34l-4.24-4.24"/>
+        </svg>
+      </button>
+      <div id="settingsDropdown" class="settings-dropdown hidden">
+        <div id="settingsLoggedOut" class="settings-section">
+          <p class="settings-text">Cloud Sync</p>
+          <button id="settingsLoginBtn" class="settings-item">Login</button>
+        </div>
+        <div id="settingsLoggedIn" class="settings-section hidden">
+          <p class="settings-text" id="settingsProvider">Provider</p>
+          <button id="settingsSyncBtn" class="settings-item">Sync Now</button>
+          <button id="settingsLogoutBtn" class="settings-item logout">Logout</button>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-section">
+          <p class="settings-text">Format</p>
+          <button id="formatHex" class="settings-item format-option active">HEX</button>
+          <button id="formatRgb" class="settings-item format-option">RGB</button>
+          <button id="formatHsl" class="settings-item format-option">HSL</button>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-section">
+          <p class="settings-text">Export</p>
+          <button id="exportJson" class="settings-item">Export JSON</button>
+          <button id="exportCss" class="settings-item">Export CSS</button>
+          <button id="exportCsv" class="settings-item">Export CSV</button>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-section">
+          <p class="settings-text">Import</p>
+          <button id="importBtn" class="settings-item">Import Colors</button>
+          <input type="file" id="importFile" accept=".json,.csv" style="display: none;">
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
+      <h1 class="title">Color Collector</h1>
+      <p class="subtitle">Hold Ctrl+Alt and click to capture</p>
+    </header>
+
+    <!-- Auth Section (Provider Selection) -->
+    <div id="authSection" class="auth-section hidden">
+      <div class="auth-options">
+        <p class="auth-title">Choose Cloud Provider</p>
+        <div class="provider-buttons">
+          <button id="githubLoginBtn" class="provider-btn">
+            <svg class="provider-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub Gist (Recommended)
+          </button>
+          <button id="googleLoginBtn" class="provider-btn" style="opacity: 0.5;" disabled>
+            <svg class="provider-icon" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Google Drive (Setup Required)
+          </button>
+        </div>
+        <p class="auth-note">GitHub works immediately. Google requires OAuth setup.</p>
+        <button id="cancelAuthBtn" class="btn btn-secondary btn-small">Cancel</button>
+      </div>
+
+      <!-- GitHub Token Input -->
+      <div id="githubTokenForm" class="token-form hidden">
+        <p class="auth-title">Enter GitHub Token</p>
+        <div class="token-input-wrapper">
+          <input type="password" id="githubTokenInput" class="token-input" placeholder="Personal Access Token">
+          <button id="githubConnectBtn" class="btn btn-primary btn-small">Connect</button>
+        </div>
+        <a href="https://github.com/settings/tokens/new?description=Color%20Collector&scopes=gist" target="_blank" class="auth-link">
+          Get Token →
+        </a>
+        <button id="backFromGithubBtn" class="btn btn-secondary btn-small" style="margin-top: 10px;">Back</button>
+      </div>
+    </div>
+
+    <!-- User Info Bar (Shown when logged in) -->
+    <div id="userInfoBar" class="user-info-bar hidden">
+      <img id="userAvatar" class="user-avatar-small" src="" alt="">
+      <span id="userName" class="user-name-small"></span>
+      <span id="providerBadge" class="provider-badge"></span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search colors...">
+      <button id="clearSearchBtn" class="clear-search hidden">×</button>
+    </div>
+
+    <div class="toolbar">
+      <button id="pickColorBtn" class="btn btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        Pick Color
+      </button>
+      <button id="undoBtn" class="btn btn-secondary" title="Undo (Ctrl+Z)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7v6h6M3 13c0-4.97 4.03-9 9-9 4.97 0 9 4.03 9 9s-4.03 9-9 9c-2.39 0-4.68-.94-6.36-2.64"/>
+        </svg>
+        Undo
+      </button>
+      <button id="clearAllBtn" class="btn btn-secondary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        Clear
+      </button>
+    </div>
+
+    <div id="colorGrid" class="color-grid">
+      <!-- Color slots will be dynamically generated -->
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+      </svg>
+      <p>No colors collected yet</p>
+      <p class="hint">Hold Ctrl+Alt and click anywhere to capture colors</p>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- Color Detail Modal -->
+  <div id="colorModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="modal-close">×</button>
+      <div id="modalColorPreview" class="modal-preview"></div>
+      <div class="modal-info">
+        <h3 id="modalColorName">Color Name</h3>
+        <div class="color-values">
+          <div class="value-row">
+            <span class="value-label">HEX:</span>
+            <code id="modalHex" class="value-code"></code>
+            <button class="copy-btn" data-format="hex">Copy</button>
+          </div>
+          <div class="value-row">
+            <span class="value-label">RGB:</span>
+            <code id="modalRgb" class="value-code"></code>
+            <button class="copy-btn" data-format="rgb">Copy</button>
+          </div>
+          <div class="value-row">
+            <span class="value-label">HSL:</span>
+            <code id="modalHsl" class="value-code"></code>
+            <button class="copy-btn" data-format="hsl">Copy</button>
+          </div>
+        </div>
+        <div class="color-harmonies">
+          <h4>Harmonies</h4>
+          <div id="harmonyColors" class="harmony-grid"></div>
+        </div>
+        <div class="contrast-checker">
+          <h4>Contrast</h4>
+          <div class="contrast-row">
+            <div class="contrast-box light">
+              <span id="contrastLight" class="contrast-text">Aa</span>
+            </div>
+            <div class="contrast-box dark">
+              <span id="contrastDark" class="contrast-text">Aa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="color-utils.js"></script>
+  <script src="auth.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
